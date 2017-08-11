@@ -15,3 +15,16 @@ The conversion for `dx_change` is the following: 1,7,9 - Normal; 2,4,8 - MCI; 3,
 where `root_directory`(**string**) - is a path to the folder which contains PET, MRI images. Should be used after `rearrangeFolders` or with folder which has structure **root/patients**  
 `csv_data` - is data from [ADNI database](http://www.adni-info.org/) converted in MatLab format. Example can be find in the csv_dataset origin -> ANDIMERGE.csv; converted -> data_ids.mat;
 **Workflow**: the main purpose of this function group patients data in groups based on csv_file. Currently: Normal, MCI, AD
+
+
+##  Matlab functions corresponding for image processing:  
+* `scanAndLogMissing(root_directory, csv_data)`  
+where `root_directory`(**string**) - is a path to the folder which contains PET, MRI images. Should be used after `rearrangeFolders` or with folder which has structure **root/patients**   
+`csv_data`(**struct array**) - is data from [ADNI database](http://www.adni-info.org/) converted in MatLab format  
+**Workflow**: the main purpose of this function is loop through all folders in `root_directory` and run `preprocessImages` function and save to log.txt file missing info. The analysis can start if **MRI** and PET_AV45 data is available. 
+
+* `output_files = preprocessImages(root_directory, output_directory, dx_data)`  
+where `root_directory`(**string**) - is a path to a folder which contains PET and MRI data  
+`output_directory`(**string**) - is a name of the root folder where the extracted features will be stored. Currently is the data from `dx_change` filed.  
+`dx_data`(**struct**) - is a matlab `struct` with fields: id, age, gender, dx_change, mmse; which describes patient.  
+**Workflow**:  
