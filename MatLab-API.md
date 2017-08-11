@@ -21,10 +21,14 @@ where `root_directory`(**string**) - is a path to the folder which contains PET,
 * `scanAndLogMissing(root_directory, csv_data)`  
 where `root_directory`(**string**) - is a path to the folder which contains PET, MRI images. Should be used after `rearrangeFolders` or with folder which has structure **root/patients**   
 `csv_data`(**struct array**) - is data from [ADNI database](http://www.adni-info.org/) converted in MatLab format  
-**Workflow**: the main purpose of this function is loop through all folders in `root_directory` and run `preprocessImages` function and save to log.txt file missing info. The analysis can start if **MRI** and PET_AV45 data is available. 
+**Workflow**: the main purpose of this function is loop through all folders in `root_directory` and run `preprocessImages` function and save to log.txt file missing info. The analysis can start if **MRI** and PET_AV45 data is available. After analysis unused MRI data will be removed, unless `cleanData` flag is not `1`.
 
 * `output_files = preprocessImages(root_directory, output_directory, dx_data)`  
 where `root_directory`(**string**) - is a path to a folder which contains PET and MRI data  
 `output_directory`(**string**) - is a name of the root folder where the extracted features will be stored. Currently is the data from `dx_change` filed.  
-`dx_data`(**struct**) - is a matlab `struct` with fields: id, age, gender, dx_change, mmse; which describes patient.  
-**Workflow**:  
+`dx_data`(**struct**) - is a matlab `struct` with fields: id, age, gender, dx_change, mmse; which describes patient.   **Workflow**: the main purpose of this function is pick valid images (the date of recording is less then 6 month) and set new origin, coregister, normalize and extract brain features. In order to adjust image [spm toolbox](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) functions have been used:
+  * `spmSetOringin(im_name(**cell**), template_path)`  
+  * `r_files = performCoregisterER(image, other)`  
+  * `wr_files = performNormalization(mri_image, r_files(**cell array**))`  
+  * `performSegmentation(mri_image)` - in order to get white, gray matter
+  * `getRegionFromAtlas(brain_atlas_path, image)`
