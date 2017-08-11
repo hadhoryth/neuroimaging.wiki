@@ -1,5 +1,5 @@
-# Welcome to the neuroimaging wiki!  
+# Welcome to the neuroimaging library!  
 The library can be divided into two big parts:
-* MatLab scripts for image processing
-* Python scripts for machine learning
+* MatLab API for image processing
+* Python API for machine learning
 
